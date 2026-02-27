@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SFT纯文本单轮数据规范",
+  "description": "AI监督微调单轮指令-输出对数据格式约束，适配造数/验数合规性检查",
+  "type": "object",
+  "properties": {
+    "instruction": {
+      "type": "string",
+      "description": "模型执行指令，清晰无歧义",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "input": {
+      "type": "string",
+      "description": "指令上下文，无则为空字符串",
+      "default": ""
+    },
+    "output": {
+      "type": "string",
+      "description": "模型标准答案，贴合指令无敏感信息",
+      "minLength": 5,
+      "maxLength": 2000
+    }
+  },
+  "required": ["instruction","output"],
+  "additionalProperties": false
+}
+

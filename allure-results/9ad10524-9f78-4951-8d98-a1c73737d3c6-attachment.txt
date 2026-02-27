@@ -1,0 +1,4 @@
+数据保存成功：DATA\test_sft_python_single_2.jsonl,共2条数据
+
+ SFT数据校验汇总：{'校验文件': 'test_sft_python_single_2.jsonl', '数据总数': 2, '合格数': 2, '不合格数': 0, '合格率（%）': 100.0, '校验时间': '2026-01-23 19:53:00'}
+校验报告已保存：DATA\test_sft_python_single_2_SFT数据校验报告.xlsx

@@ -1,0 +1,28 @@
+#数据集配置
+dataset:
+  type: local #local(本地文件/hub)
+  path: data/test_data.csv #本地路径/hub数据集名（如imdb）
+  split: train #数据集拆分（train/val/test）
+  format: csv #本地文件格式(csv/parquet/json)
+
+#核心校验规则
+validate_rules:
+  required_columns: ["id","name","age","gender","score"]
+  #字段数据类型校验
+  column_dtypes:
+    id: int64
+    name: string
+    age: int64
+    gender: string
+    score: float64
+  #字段值域/枚举校验
+  values_rules:
+    gender: ["male","female","other"]
+    age: [0,120]
+    score: [0.0,100.0]
+  #唯一值校验
+  unique_columns: ["id"]
+  # 缺失值比例阈值
+  missing_rate:
+    age: 0.05
+    score: 0.1

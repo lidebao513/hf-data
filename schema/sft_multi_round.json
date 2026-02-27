@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SFT多轮数据规范",
+  "description": "AI监督微调多轮对话数据格式约束，角色仅支持user/assistant",
+  "type": "object",
+  "properties": {
+    "conversations": {
+      "type":"array",
+      "description": "多轮对话列表，2-5轮为宜",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type":"object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": ["user","assistant"],
+            "description": "对话角色，仅允许用户和助手"
+          },
+          "content": {
+            "type": "string",
+            "description": "对话内容，简洁连贯无歧义",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": ["role","content"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["conversations"],
+  "additionalProperties": false
+}
+

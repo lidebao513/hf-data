@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SFT多模态图文数据规范",
+  "description": "AI监督微调多模态图文数据格式约束，含图像路径和文本指令",
+  "type": "object",
+  "properties": {
+    "instruction": {
+      "type": "string",
+      "description": "模型执行图文相关指令，清晰无歧义",
+      "minLength": 1
+    },
+    "image": {
+      "type": "string",
+      "description": "图像绝对/相对路径，模型可读取，非空",
+      "minLength": 1
+    },
+    "image_desc": {
+      "type": "string",
+      "description": "图像简要描述，无则为空字符串",
+      "default": ""
+    },
+    "output": {
+      "type": "string",
+      "description": "模型围绕图像相关的标准答案，贴合指令无敏感信息",
+      "minLength": 5,
+      "maxLength": 2000
+    }
+  },
+  "required": ["instruction","image","output"],
+  "additionalProperties": false
+}
+
